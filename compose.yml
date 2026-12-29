@@ -8,19 +8,11 @@ services:
       - 11434:11434
     environment:
       NVIDIA_VISIBLE_DEVICES: all
-    restart: unless-stopped
+    restart: no
     volumes:
       - ollama-data:/root/.ollama
     devices:
       - nvidia.com/gpu=all
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: cdi
-    #           device_ids:
-    #             - nvidia.com/gpu=all
-    #           capabilities: [gpu]
 
   webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -32,7 +24,7 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
       - WEBUI_AUTH=False
-    restart: unless-stopped
+    restart: no
     volumes:
       - open-webui-data:/app/backend/data
 
